@@ -4,26 +4,44 @@ import { ThemeContext } from "./ThemeContextValue";
 
 type Theme = "light" | "dark";
 
-export const ThemeProvider = ({ children }: { children: ReactNode }) => {
-  const [theme, setTheme] = useState<Theme>(() => {
-    // Check localStorage first
-    const savedTheme = localStorage.getItem("theme") as Theme;
-    if (savedTheme) return savedTheme;
+// Only a theme the visitor picked with the toggle is stored. Everyone else
+// gets dark, the site's default. (The old "theme" key was saved for every
+// visitor automatically, so it is ignored and cleared.)
+export const THEME_STORAGE_KEY = "theme-preference";
 
-    // Check system preference
-    if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-      return "dark";
-    }
-    return "light";
-  });
+const readTheme = (): Theme => {
+  try {
+    return localStorage.getItem(THEME_STORAGE_KEY) === "light" ? "light" : "dark";
+  } catch {
+    return "dark";
+  }
+};
+
+export const ThemeProvider = ({ children }: { children: ReactNode }) => {
+  const [theme, setTheme] = useState<Theme>(readTheme);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("theme", theme);
   }, [theme]);
 
+  useEffect(() => {
+    try {
+      localStorage.removeItem("theme");
+    } catch {
+      // storage unavailable (private mode); nothing to clear
+    }
+  }, []);
+
   const toggleTheme = () => {
-    setTheme((prev) => (prev === "light" ? "dark" : "light"));
+    setTheme((prev) => {
+      const next = prev === "light" ? "dark" : "light";
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, next);
+      } catch {
+        // storage unavailable; the choice lasts for this visit only
+      }
+      return next;
+    });
   };
 
   return (

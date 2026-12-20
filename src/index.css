@@ -9,6 +9,7 @@
 
 /* CSS Variables - Light Theme */
 :root {
+  color-scheme: light;
   --primary-color: #4f46e5;
   --primary-color-light: #e0e7ff;
   --primary-color-dark: #4338ca;
@@ -48,6 +49,7 @@
 
 /* Dark Theme */
 [data-theme="dark"] {
+  color-scheme: dark;
   --primary-color: #818cf8;
   --primary-color-light: #272c63;
   --primary-color-dark: #a5b4fc;

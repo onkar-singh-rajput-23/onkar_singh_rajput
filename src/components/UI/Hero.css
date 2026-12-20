@@ -359,7 +359,9 @@
   }
 }
 
-/* Phone: intro first, proof next, photo last */
+/* Phone: the photo sits right under the intro, beside "Now" and
+   education, so introduction and photo read together. The tall tile fits
+   the portrait photo without cutting it off. */
 @media (max-width: 640px) {
   .bento-section {
     padding: 5.5rem 1rem 2rem;
@@ -369,11 +371,20 @@
     gap: 0.75rem;
     grid-template-areas:
       "intro intro"
-      "now now"
-      "apps testing"
-      "retention edu"
-      "stack stack"
-      "photo photo";
+      "photo now"
+      "photo edu"
+      "apps apps"
+      "testing retention"
+      "stack stack";
+  }
+
+  .tile-now h3,
+  .tile-edu h3 {
+    font-size: 1rem;
+  }
+
+  .tile-meta {
+    font-size: 0.82rem;
   }
 
   .tile {
@@ -392,12 +403,20 @@
 
   .tile-photo {
     padding: 0;
-    min-height: 0;
-    aspect-ratio: 4 / 3;
+    min-height: 260px;
   }
 
   .tile-photo img {
-    object-position: 50% 38%;
+    position: absolute;
+    inset: 0;
+    object-position: 50% 60%;
+  }
+
+  .photo-caption {
+    left: 0.5rem;
+    bottom: 0.5rem;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.72rem;
   }
 
   .stat-value {
