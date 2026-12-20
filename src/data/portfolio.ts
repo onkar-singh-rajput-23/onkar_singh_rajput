@@ -16,6 +16,7 @@ export const projects: Project[] = [
     description:
       "Built ixigo's native Hotels booking funnel in SwiftUI, replacing the web flow: Home, Search Results, Hotel Detail, Room Selection, Booking Review and Confirmation. Rebuilt the Search Results Page with an Apple-style glass UI, filters and an interactive map view, then shipped the funnel as a multi-host SDK that is live in the Flights, Trains, ConfirmTkt and AbhiBus apps.",
     icon: "bed",
+    demo: "hotels-funnel",
     accent: ["#4f46e5", "#0ea5e9"],
     technologies: ["SwiftUI", "UIKit", "Swift Concurrency", "MVVM"],
     metrics: [
@@ -30,6 +31,11 @@ export const projects: Project[] = [
     featured: true,
     description:
       "Built the ixigo Rewards SDK from scratch as a reusable module shared across ixigo's apps, reducing duplicated work between teams and boosting user engagement and retention.",
+    screens: [
+      "/work/rewards/01-scratch-card.webp",
+      "/work/rewards/03-reward.webp",
+      "/work/rewards/02-card-stack.webp",
+    ],
     icon: "gift",
     accent: ["#f59e0b", "#db2777"],
     technologies: ["SwiftUI", "UIKit", "Swift"],
@@ -45,6 +51,11 @@ export const projects: Project[] = [
     featured: true,
     description:
       "Drove UI automation for the ixigo Flights app: added accessibility identifiers across search, autocompleter, results, detail and review screens and wrote functional XCUITest suites. Also designed a modular Spotlight onboarding system with tracked-flight, Web Check-in and PNR flows.",
+    screens: [
+      "/work/flights/01-search.webp",
+      "/work/flights/02-autocompleter.webp",
+      "/work/flights/03-results.webp",
+    ],
     icon: "plane",
     accent: ["#0d9488", "#4f46e5"],
     technologies: ["XCUITest", "SwiftUI", "UIKit"],

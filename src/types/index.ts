@@ -12,6 +12,10 @@ export interface Project {
   accent?: [string, string];
   /** Production work, shown as a full card; other projects show in "More projects" */
   featured?: boolean;
+  /** Interactive scene shown instead of the drawn phone */
+  demo?: "hotels-funnel";
+  /** Real app screens that cycle inside the drawn phone */
+  screens?: string[];
   technologies: string[];
   liveUrl?: string;
   githubUrl?: string;

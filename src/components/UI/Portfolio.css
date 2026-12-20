@@ -89,6 +89,31 @@
   object-fit: cover;
 }
 
+/* Real screens, cross-fading one after another (3 s each, 3 screens) */
+.phone-cycle img {
+  opacity: 0;
+  animation: phone-cycle 9s ease-in-out infinite backwards;
+  animation-delay: calc(var(--i) * 3s);
+}
+
+.phone-cycle img:first-child {
+  opacity: 1;
+}
+
+@keyframes phone-cycle {
+  0% {
+    opacity: 0;
+  }
+  5%,
+  33% {
+    opacity: 1;
+  }
+  38%,
+  100% {
+    opacity: 0;
+  }
+}
+
 .phone-island {
   position: absolute;
   top: 9px;
@@ -468,6 +493,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .phone-cycle img {
+    animation: none;
+  }
+
   .phone,
   .case-chip,
   .mini-project,

@@ -1,0 +1,251 @@
+/* ---------- Hotels funnel walkthrough (Work section, Hotels card) ---------- */
+
+/* The card's visual area becomes a size container, so the scene can switch
+   to a stacked layout whenever it is narrow (phones and small laptops). */
+.case-visual--demo {
+  container: funnel / inline-size;
+  min-height: 480px;
+}
+
+.funnel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  width: 100%;
+  padding: 1.75rem 1.5rem;
+}
+
+/* Upright phone so the screens are easy to read */
+.case .funnel .phone.phone--flat {
+  rotate: 0deg;
+  scale: 1;
+  flex-shrink: 0;
+}
+
+.case:hover .funnel .phone.phone--flat {
+  rotate: 0deg;
+  translate: 0 -6px;
+}
+
+/* ---------- Real screens, cross-fading ---------- */
+.funnel .fs-screen {
+  padding: 0;
+  background: #fff;
+}
+
+.funnel .fs-screen .fs-shot {
+  opacity: 0;
+  scale: 1.03;
+  transition:
+    opacity 0.5s ease,
+    scale 0.6s ease;
+}
+
+.funnel .fs-screen .fs-shot--on {
+  opacity: 1;
+  scale: 1;
+}
+
+/* ---------- Step list and host apps ---------- */
+.funnel-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: 220px;
+  min-width: 0;
+  color: #fff;
+}
+
+.funnel-label {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.funnel-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0 0 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.funnel-step {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.42rem 0.7rem 0.42rem 0.42rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.92);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    translate 0.25s ease;
+}
+
+.funnel-step:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.funnel-step:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.funnel-step--on,
+.funnel-step--on:hover {
+  border-color: #fff;
+  background: #fff;
+  color: #0f172a;
+  translate: 4px 0;
+  box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.6);
+}
+
+.funnel-step-num {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.funnel-step--done .funnel-step-num {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--accent-a, #4f46e5);
+}
+
+.funnel-step--on .funnel-step-num {
+  background: linear-gradient(135deg, var(--accent-a, #4f46e5), var(--accent-b, #0ea5e9));
+  color: #fff;
+}
+
+/* Bar that fills while the current step is on screen */
+.funnel-step-timer {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-a, #4f46e5), var(--accent-b, #0ea5e9));
+  transform-origin: left;
+  scale: 0 1;
+}
+
+.funnel--playing .funnel-step-timer {
+  animation: funnel-timer var(--step-ms, 2600ms) linear forwards;
+}
+
+@keyframes funnel-timer {
+  to {
+    scale: 1 1;
+  }
+}
+
+.funnel-apps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.funnel-app {
+  padding: 0.3rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    scale 0.3s ease;
+}
+
+.funnel-app--on {
+  border-color: #fff;
+  background: #fff;
+  color: #0f172a;
+  scale: 1.06;
+}
+
+.funnel-current {
+  display: none;
+}
+
+/* ---------- Narrow: phone on top, numbered steps below ---------- */
+@container funnel (max-width: 500px) {
+  .funnel {
+    flex-direction: column;
+    gap: 1.1rem;
+    padding: 1.5rem 0.75rem;
+  }
+
+  .funnel-side {
+    align-items: center;
+    width: 100%;
+    text-align: center;
+  }
+
+  .funnel-steps {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 0.3rem;
+  }
+
+  .funnel-step {
+    width: auto;
+    padding: 0.32rem;
+  }
+
+  .funnel-step--on,
+  .funnel-step--on:hover {
+    translate: none;
+  }
+
+  /* Numbers only; the current step's name goes on its own line */
+  .funnel-step-text {
+    display: none;
+  }
+
+  .funnel-current {
+    display: block;
+    margin: -0.35rem 0 0.35rem;
+    font-weight: 600;
+  }
+
+  .funnel-apps {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .funnel .fs-screen .fs-shot,
+  .funnel-step,
+  .funnel-app {
+    transition: none;
+  }
+
+  .case:hover .funnel .phone.phone--flat {
+    translate: none;
+  }
+}
