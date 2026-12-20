@@ -1,6 +1,11 @@
 .footer {
-  background: var(--bg-secondary);
-  border-top: 1px solid var(--border-color);
+  --text-color: #f8fafc;
+  --text-secondary: #a5afc4;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --primary-color: #a5b4fc;
+  --card-bg: rgba(255, 255, 255, 0.06);
+  background: #070b17;
+  color: var(--text-color);
   padding: 4rem 2rem 2rem;
   position: relative;
 }
@@ -64,9 +69,12 @@
   margin-bottom: 0.8rem;
 }
 
-.footer-section ul li button,
-.footer-section ul li a,
 .footer-section ul li {
+  color: var(--text-secondary);
+}
+
+.footer-section ul li button,
+.footer-section ul li a {
   color: var(--text-secondary);
   text-decoration: none;
   background: none;
@@ -176,4 +184,9 @@
     bottom: 1rem;
     right: 1rem;
   }
+}
+
+.footer-icon {
+  flex-shrink: 0;
+  color: var(--primary-color);
 }

@@ -4,57 +4,63 @@ import type {
   Testimonial,
   Experience,
   Education,
+  Certification,
 } from "../types";
 
 export const projects: Project[] = [
+  // From the resume: production work at ixigo
   {
     id: 1,
-    title: "Sidekick: Multi-Agent Personal Assistant",
+    title: "ixigo Hotels SDK: Native Booking Funnel",
+    featured: true,
     description:
-      "Created an autonomous multi-agent system designed to execute complex, multi-step tasks. Employs a self-evaluation system with Worker and Evaluator agents. Agents can browse the web using Playwright, execute Python scripts, manage files, and perform web searches.",
-    image: "/assets/Aimultiagent.png",
-    technologies: ["LangGraph", "LangChain", "Playwright", "Python"],
-    githubUrl: "https://github.com/onkar-singh-rajput-23",
+      "Built ixigo's native Hotels booking funnel in SwiftUI, replacing the web flow: Home, Search Results, Hotel Detail, Room Selection, Booking Review and Confirmation. Rebuilt the Search Results Page with an Apple-style glass UI, filters and an interactive map view, then shipped the funnel as a multi-host SDK that is live in the Flights, Trains, ConfirmTkt and AbhiBus apps.",
+    icon: "bed",
+    accent: ["#4f46e5", "#0ea5e9"],
+    technologies: ["SwiftUI", "UIKit", "Swift Concurrency", "MVVM"],
     metrics: [
-      { label: "Period", value: "Sep - Oct 2025" },
-      { label: "Type", value: "Self Learning" },
-      { label: "Agents", value: "Multi-Agent" },
+      { label: "Live In", value: "4 Apps" },
+      { label: "Role", value: "SDE 1 (iOS)" },
+      { label: "Type", value: "Production SDK" },
     ],
   },
   {
     id: 2,
-    title: "AI Trading Floor: Multi-Model Stock Trading Simulation",
+    title: "ixigo Rewards SDK",
+    featured: true,
     description:
-      "Provides a real-time portfolio tracking system with a visually appealing Gradio-based dashboard. Uses Model Context Protocol (MCP) server architecture to manage account and market data. Enables detailed analytics for tracking profit and loss metrics effectively.",
-    image: "/assets/aiAgentTrading.png",
-    technologies: ["MCP", "LLM", "Agentic AI", "Gradio", "Python"],
-    githubUrl: "https://github.com/onkar-singh-rajput-23",
+      "Built the ixigo Rewards SDK from scratch as a reusable module shared across ixigo's apps, reducing duplicated work between teams and boosting user engagement and retention.",
+    icon: "gift",
+    accent: ["#f59e0b", "#db2777"],
+    technologies: ["SwiftUI", "UIKit", "Swift"],
     metrics: [
-      { label: "Date", value: "October 2025" },
-      { label: "Type", value: "Self Learning" },
-      { label: "Architecture", value: "MCP Server" },
+      { label: "Period", value: "2025" },
+      { label: "Role", value: "iOS Intern" },
+      { label: "Type", value: "Reusable SDK" },
     ],
   },
   {
     id: 3,
-    title: "Distributed Agent Network: Self-Replicating AI System",
+    title: "Flights App: UI Automation & Spotlight Onboarding",
+    featured: true,
     description:
-      "Breaks new ground by creating a self-replicating AI system where agents autonomously generate other agents with unique personalities. Application scope includes multi-perspective brainstorming, emergent behavior research, and scalable agent networks with parallel processing techniques.",
-    image: "/assets/multiagent.png",
-    technologies: ["Autogen", "Python", "Distributed Systems"],
-    githubUrl: "https://github.com/onkar-singh-rajput-23",
+      "Drove UI automation for the ixigo Flights app: added accessibility identifiers across search, autocompleter, results, detail and review screens and wrote functional XCUITest suites. Also designed a modular Spotlight onboarding system with tracked-flight, Web Check-in and PNR flows.",
+    icon: "plane",
+    accent: ["#0d9488", "#4f46e5"],
+    technologies: ["XCUITest", "SwiftUI", "UIKit"],
     metrics: [
-      { label: "Period", value: "Sep - Oct 2025" },
-      { label: "Type", value: "Self Learning" },
-      { label: "Focus", value: "AI Research" },
+      { label: "Testing Efficiency", value: "+30%" },
+      { label: "New-user Retention", value: "+15%" },
+      { label: "Period", value: "2025" },
     ],
   },
+  // From the resume: personal projects
   {
     id: 4,
     title: "Weather App",
     description:
-      "Developed a comprehensive weather app with all essential features including location updates and weather predictions. Implemented smooth navigation and an interactive UI for enhanced visibility and user-friendly experience.",
-    image: "/assets/weather.png",
+      "Real-time, location-based weather and forecasts in a native SwiftUI app, with an interactive, easy-to-navigate UI.",
+    image: "/assets/weather.webp",
     technologies: ["SwiftUI", "CoreLocation", "WeatherAPI"],
     githubUrl: "https://github.com/onkar-singh-rajput-23",
     metrics: [
@@ -65,10 +71,74 @@ export const projects: Project[] = [
   },
   {
     id: 5,
+    title: "Online Voting System",
+    description:
+      "OTP-secured voting for people living away from their home constituency, with a real-time officer dashboard to track voting progress and constituency-specific voter dashboards.",
+    image: "/assets/votingsystem.webp",
+    technologies: [
+      "React.js",
+      "Django",
+      "TypeScript",
+      "PostgreSQL",
+      "Material-UI",
+      "Tailwind CSS",
+    ],
+    githubUrl: "https://github.com/onkar-singh-rajput-23",
+    metrics: [
+      { label: "Period", value: "Jan 15 - Jan 31, 2025" },
+      { label: "Auth", value: "OTP-based" },
+      { label: "Database", value: "PostgreSQL" },
+    ],
+  },
+  // Not on the resume: kept from the earlier site
+  {
+    id: 6,
+    title: "Sidekick: Multi-Agent Personal Assistant",
+    description:
+      "Created an autonomous multi-agent system designed to execute complex, multi-step tasks. Employs a self-evaluation system with Worker and Evaluator agents. Agents can browse the web using Playwright, execute Python scripts, manage files, and perform web searches.",
+    image: "/assets/Aimultiagent.webp",
+    technologies: ["LangGraph", "LangChain", "Playwright", "Python"],
+    githubUrl: "https://github.com/onkar-singh-rajput-23",
+    metrics: [
+      { label: "Period", value: "Sep - Oct 2025" },
+      { label: "Type", value: "Self Learning" },
+      { label: "Agents", value: "Multi-Agent" },
+    ],
+  },
+  {
+    id: 7,
+    title: "AI Trading Floor: Multi-Model Stock Trading Simulation",
+    description:
+      "Provides a real-time portfolio tracking system with a visually appealing Gradio-based dashboard. Uses Model Context Protocol (MCP) server architecture to manage account and market data. Enables detailed analytics for tracking profit and loss metrics effectively.",
+    image: "/assets/aiAgentTrading.webp",
+    technologies: ["MCP", "LLM", "Agentic AI", "Gradio", "Python"],
+    githubUrl: "https://github.com/onkar-singh-rajput-23",
+    metrics: [
+      { label: "Date", value: "October 2025" },
+      { label: "Type", value: "Self Learning" },
+      { label: "Architecture", value: "MCP Server" },
+    ],
+  },
+  {
+    id: 8,
+    title: "Distributed Agent Network: Self-Replicating AI System",
+    description:
+      "Breaks new ground by creating a self-replicating AI system where agents autonomously generate other agents with unique personalities. Application scope includes multi-perspective brainstorming, emergent behavior research, and scalable agent networks with parallel processing techniques.",
+    image: "/assets/multiagent.webp",
+    technologies: ["Autogen", "Python", "Distributed Systems"],
+    githubUrl: "https://github.com/onkar-singh-rajput-23",
+    metrics: [
+      { label: "Period", value: "Sep - Oct 2025" },
+      { label: "Type", value: "Self Learning" },
+      { label: "Focus", value: "AI Research" },
+    ],
+  },
+  {
+    id: 9,
     title: "E-Commerce Website",
     description:
       "Built a full-stack e-commerce platform with user authentication using JWT and OAuth, role-based access control for customers and admins. Implemented search, filters, and personalized recommendations with a responsive UI using Tailwind CSS and Material-UI.",
-    image: "/assets/e-commerce.png",
+    image: "/assets/e-commerce.webp",
     technologies: [
       "React.js",
       "Node.js",
@@ -85,104 +155,67 @@ export const projects: Project[] = [
       { label: "Stack", value: "MERN" },
     ],
   },
-  {
-    id: 6,
-    title: "Online Voting System",
-    description:
-      "Designed and developed a voting system for people living outside their hometown with OTP-based authentication, officer dashboard to track real-time voting progress, and voter dashboard where voters can see candidates in their constituency.",
-    image: "/assets/votingsystem.png",
-    technologies: [
-      "React.js",
-      "Django",
-      "TypeScript",
-      "PostgreSQL",
-      "Material-UI",
-      "Tailwind CSS",
-    ],
-    githubUrl: "https://github.com/onkar-singh-rajput-23",
-    metrics: [
-      { label: "Period", value: "Jan 15 - Jan 31, 2025" },
-      { label: "Auth", value: "OTP-based" },
-      { label: "Database", value: "PostgreSQL" },
-    ],
-  },
 ];
 
 export const skills: Skill[] = [
-  // MOST IMPORTANT SKILLS FIRST (for "All Skills" view - First 12 shown initially)
+  // Follows the resume's Technical Skills, in display order within each group.
+  { name: "SwiftUI", category: "iOS" },
+  { name: "Swift", category: "iOS" },
+  { name: "UIKit", category: "iOS" },
+  { name: "MVVM", category: "iOS" },
+  { name: "Swift Concurrency", category: "iOS" },
+  { name: "XCTest / XCUITest", category: "iOS" },
+  { name: "React.js", category: "frontend" },
+  { name: "TypeScript", category: "frontend" },
+  { name: "Python", category: "backend" },
+  { name: "Django", category: "backend" },
+  { name: "Git / GitHub / GitLab", category: "tools" },
+  { name: "Xcode", category: "tools" },
 
-  // Frontend - iOS (Current Work at Ixigo)
-  { name: "SwiftUI", level: 90, category: "frontend" },
-  { name: "UIKit", level: 85, category: "frontend" },
+  // iOS - additional
+  { name: "Combine", category: "iOS" },
+  { name: "Lottie", category: "iOS" },
+  { name: "Swift Package Manager", category: "iOS" },
 
-  // Frontend - Web (Core Expertise)
-  { name: "React.js", level: 88, category: "frontend" },
-  { name: "JavaScript", level: 90, category: "frontend" },
+  // Web
+  { name: "Next.js", category: "frontend" },
+  { name: "JavaScript", category: "frontend" },
+  { name: "HTML/CSS", category: "frontend" },
+  { name: "Tailwind CSS", category: "frontend" },
+  { name: "Material-UI", category: "frontend" },
 
-  // Backend - Primary Languages & Frameworks
-  { name: "Python", level: 92, category: "backend" },
-  { name: "Node.js", level: 85, category: "backend" },
-  { name: "Django", level: 82, category: "backend" },
+  // Languages, backend and databases
+  { name: "C++", category: "backend" },
+  { name: "C", category: "backend" },
+  { name: "Firestore", category: "backend" },
+  { name: "PostgreSQL", category: "backend" },
+  { name: "Node.js", category: "backend" },
+  { name: "Express.js", category: "backend" },
+  { name: "MongoDB", category: "backend" },
+  { name: "SQL", category: "backend" },
 
-  // AI & Machine Learning (Core Expertise)
-  { name: "Agentic AI", level: 90, category: "AI and Machine Learning" },
-  { name: "LangChain", level: 88, category: "AI and Machine Learning" },
-  { name: "LangGraph", level: 88, category: "AI and Machine Learning" },
+  // AI & ML
+  { name: "Machine Learning", category: "AI and Machine Learning" },
+  { name: "Deep Learning", category: "AI and Machine Learning" },
+  { name: "Pandas", category: "AI and Machine Learning" },
+  { name: "NumPy", category: "AI and Machine Learning" },
+  { name: "scikit-learn", category: "AI and Machine Learning" },
+  { name: "OpenCV", category: "AI and Machine Learning" },
+  { name: "Agentic AI", category: "AI and Machine Learning" },
+  { name: "LangChain", category: "AI and Machine Learning" },
+  { name: "LangGraph", category: "AI and Machine Learning" },
+  { name: "Autogen", category: "AI and Machine Learning" },
 
-  // Tools & DevOps (Essential)
-  { name: "Git/GitHub", level: 90, category: "tools" },
-  { name: "Docker", level: 75, category: "tools" },
+  // Tools
+  { name: "Docker", category: "tools" },
+  { name: "Power BI", category: "tools" },
+  { name: "AutoCAD", category: "tools" },
 
-  // IMPORTANT SKILLS (Shown after first 12)
-
-  // Frontend - Additional Web
-  { name: "Next.js", level: 85, category: "frontend" },
-  { name: "TypeScript", level: 80, category: "frontend" },
-
-  // AI & ML - Additional Core
-  { name: "Autogen", level: 85, category: "AI and Machine Learning" },
-  { name: "Machine Learning", level: 85, category: "AI and Machine Learning" },
-  { name: "Deep Learning", level: 80, category: "AI and Machine Learning" },
-
-  // Backend - Additional
-  { name: "Swift", level: 90, category: "backend" },
-  { name: "Express.js", level: 85, category: "backend" },
-  { name: "SQL", level: 80, category: "backend" },
-  { name: "MongoDB", level: 82, category: "backend" },
-  { name: "PostgreSQL", level: 80, category: "backend" },
-
-  // Tools - Additional
-  { name: "VSCode", level: 88, category: "tools" },
-
-  // REMAINING SKILLS (shown after "Show More")
-
-  // Frontend - Additional
-  { name: "HTML/CSS", level: 92, category: "frontend" },
-  { name: "Tailwind CSS", level: 88, category: "frontend" },
-  { name: "Material-UI", level: 85, category: "frontend" },
-
-  // AI & ML - Data Science Libraries
-  { name: "Pandas", level: 85, category: "AI and Machine Learning" },
-  { name: "NumPy", level: 82, category: "AI and Machine Learning" },
-  { name: "scikit-learn", level: 80, category: "AI and Machine Learning" },
-  { name: "OpenCV", level: 75, category: "AI and Machine Learning" },
-
-  // Backend - Databases & Secondary Languages
-  { name: "MongoDB", level: 82, category: "backend" },
-  { name: "PostgreSQL", level: 80, category: "backend" },
-  { name: "Firestore", level: 85, category: "backend" },
-  { name: "C++", level: 85, category: "backend" },
-  { name: "C", level: 80, category: "backend" },
-
-  // Tools - Additional
-  { name: "Power BI", level: 70, category: "tools" },
-  { name: "AutoCAD", level: 70, category: "tools" },
-
-  // Soft Skills
-  { name: "Problem Solving", level: 92, category: "soft" },
-  { name: "Teamwork", level: 90, category: "soft" },
-  { name: "Leadership", level: 88, category: "soft" },
-  { name: "Management", level: 85, category: "soft" },
+  // Soft skills
+  { name: "Problem Solving", category: "soft" },
+  { name: "Teamwork", category: "soft" },
+  { name: "Leadership", category: "soft" },
+  { name: "Management", category: "soft" },
 ];
 
 export const testimonials: Testimonial[] = [
@@ -198,7 +231,7 @@ export const testimonials: Testimonial[] = [
     id: 2,
     name: "Colleague",
     role: "iOS Development Team",
-    company: "Ixigo",
+    company: "ixigo",
     rating: 5,
     text: "Onkar's work on the comprehensive Rewards SDK for our Flights, Trains, Bus, and Hotel platforms has been exceptional. His UI Automation project and reusable Onboarding System significantly enhanced our development workflow.",
   },
@@ -215,31 +248,50 @@ export const testimonials: Testimonial[] = [
 export const experiences: Experience[] = [
   {
     id: 1,
-    title: "Software Development Intern",
-    company: "Ixigo, Gurugram (On-site)",
-    period: "June 2025 - Present",
+    title: "Software Development Engineer 1 (iOS)",
+    company: "ixigo, Gurugram",
+    period: "Jan 2026 - Present",
     description: [
-      "Developed a comprehensive Rewards SDK for the Flights, Trains, Bus, and Hotel platforms at Ixigo, marking it as a significant project achievement",
-      "Implemented a UI Automation project for the FTP feature in the Ixigo Flights app, enhancing testing efficiency and accuracy",
-      "Created a reusable Onboarding System for the FTP feature of the Flights app, streamlining user orientation and engagement",
-      "Technologies: SwiftUI, UIKit",
+      "Built ixigo's native Hotels booking funnel in SwiftUI, replacing the web flow: Home, Search Results, Hotel Detail, Room Selection, Booking Review and Confirmation, with animated loaders, error states and deep-link sharing",
+      "Owned the Search Results Page rebuild with an Apple-style glass UI: full filter sheet, inline filters, price chips, near-me search, search-within and an interactive map view with synced cards",
+      "Shipped the Hotels SDK as a multi-host module: integrated it into the Flights app, added tab-bar host support, and took it live in Trains, ConfirmTkt and AbhiBus behind a remote switch with a web fallback",
+      "Built offers & rewards across the funnel: backend-driven offer strips, Pay at Hotel and zero-payment rate-plan chips, coupon apply messages, and a combined discount & Hotel Cash summary",
+      "Re-architected the SDK's analytics: routed logging through the host app, built a single attribution rule for funnel source/subsource, and tagged native events so the native vs. web A/B test could be measured",
+      "Revamped the Hotels home & search form: upcoming trips, recent searches, AI widget, Hotel Cash, bank offers, festive theming, travellers & age selector, and separate long and hourly stay search",
+      "Kept the SDK lean and stable: set up its CI pipeline and regular releases, moved illustrations to a CDN, dropped direct third-party dependencies, guarded duplicate navigation and added safe decoding",
     ],
+    technologies: ["SwiftUI", "UIKit", "Swift Concurrency", "MVVM"],
   },
   {
     id: 2,
-    title: "Software Development Intern",
-    company: "KbCloudtech (Remote)",
-    period: "May 2024 - July 2024",
+    title: "Software Development Intern (iOS)",
+    company: "ixigo, Gurugram",
+    period: "Jun 2025 - Jan 2026",
     description: [
-      "Designed and developed a Mandir Management System to streamline temple operations, including event management, donation tracking, and volunteer coordination",
-      "Integrated Firestore for real-time database management, ensuring efficient data handling",
-      "Implemented authentication, role-based access control, and optimized API calls for better scalability",
-      "Technologies: React.js, Next.js, TypeScript, Firestore, Material-UI, Tailwind CSS",
+      "Built the ixigo Rewards SDK from scratch as a reusable module, reducing duplicated work across ixigo's apps and boosting user engagement and retention",
+      "Drove UI automation for the Flights app: added accessibility identifiers across search, autocompleter, results, detail and review screens and wrote functional test suites, improving testing efficiency by 30%",
+      "Designed a modular Spotlight onboarding system with tracked-flight, Web Check-in and PNR onboarding flows, increasing new-user retention by 15%",
+      "Built the hotel cross-sell in the Flights app (Lottie animations, rating view), redesigned Hotels home widgets and promo text, and integrated Adjust attribution events between the Hotels SDK and host app",
+      "Contributed components (IXTab, IXChip, IXInlineAlert) to the shared SwiftUI iOS Design SDK, later adding configurable frame rate and render size to its Lottie wrapper",
     ],
+    technologies: ["SwiftUI", "UIKit", "XCUITest"],
   },
   {
     id: 3,
+    title: "Software Development Intern",
+    company: "KbCloudtech (Remote)",
+    period: "May 2024 - Jul 2024",
+    description: [
+      "Engineered a Mandir Management System for temple events, donations and volunteer coordination",
+      "Firestore real-time sync gave a 25% performance boost",
+      "Role-based access control and optimized API calls improved scalability by 20%",
+    ],
+    technologies: ["React", "Next.js", "TypeScript", "Firestore", "MUI", "Tailwind CSS"],
+  },
+  {
+    id: 4,
     title: "Secretary",
+    kind: "leadership",
     company: "Kabaddi Club, IIT Jodhpur",
     period: "September 2022 - April 2023",
     description: [
@@ -250,8 +302,9 @@ export const experiences: Experience[] = [
     ],
   },
   {
-    id: 4,
+    id: 5,
     title: "Intra Societal Secretary",
+    kind: "leadership",
     company: "Frame-X (Film & Video Making Society), IIT Jodhpur",
     period: "September 2022 - April 2023",
     description: [
@@ -261,8 +314,9 @@ export const experiences: Experience[] = [
     ],
   },
   {
-    id: 5,
+    id: 6,
     title: "Assistant Head",
+    kind: "leadership",
     company: "Varchas Event, IIT Jodhpur",
     period: "Winter 2022",
     description: [
@@ -276,11 +330,11 @@ export const experiences: Experience[] = [
 export const education: Education[] = [
   {
     id: 1,
-    degree: "Bachelor of Technology in Bioscience and Bioengineering",
-    institution: "Indian Institute of Technology Jodhpur",
+    degree: "Bachelor of Technology",
+    institution: "Indian Institute of Technology Jodhpur, Rajasthan",
     period: "2021 - 2025",
     description:
-      "Coursework: AI, Machine Learning, Deep Learning, Data Structures & Algorithms, Probability, Statistics, and Stochastic Process, Signals and Systems, Bioimaging. Areas of Interest: Agentic AI and Data Science",
+      "Coursework: Data Structures & Algorithms, AI, Machine Learning, Deep Learning, AI in Healthcare, Probability & Stochastic Processes, Linear Algebra",
   },
   {
     id: 2,
@@ -288,31 +342,27 @@ export const education: Education[] = [
     institution:
       "Onkareswar Saraswati Vidya Niketan, Jawahar Nagar, Kanpur Nagar (U.P. Board)",
     period: "2020",
-    description: "Completed Higher Secondary Education",
+    description: "Higher Secondary Education",
+  },
+];
+
+export const certifications: Certification[] = [
+  {
+    id: 1,
+    name: "Responsive Web Design",
+    issuer: "freeCodeCamp",
+    date: "2023",
+  },
+  {
+    id: 2,
+    name: "International Conference in Brain Science",
+    issuer: "Participation certificate",
+    date: "Jan 2023",
   },
   {
     id: 3,
-    degree: "Agentic AI Certification",
-    institution: "Udemy",
-    period: "July 25, 2023",
-    description:
-      "Completed comprehensive certification in Agentic AI, covering autonomous agent systems, multi-agent architectures, and AI coordination patterns",
-  },
-  {
-    id: 4,
-    degree: "Responsive Web Design Certification",
-    institution: "freeCodeCamp",
-    period: "2023",
-    description:
-      "Completed comprehensive web design certification covering HTML, CSS, responsive design principles, CSS flexbox, CSS grid, and accessibility best practices",
-  },
-  {
-    id: 5,
-    degree:
-      "International Conference in Brain Science - Participation Certificate",
-    institution: "Conference Participation",
-    period: "January 23-26, 2023",
-    description:
-      "Participated in the International Conference on Brain Science, gaining insights into latest research and developments in neuroscience and bioimaging",
+    name: "Agentic AI",
+    issuer: "Udemy",
+    date: "2023",
   },
 ];

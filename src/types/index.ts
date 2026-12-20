@@ -1,8 +1,17 @@
+import type { IconName } from "../components/Icon";
+
 export interface Project {
   id: number;
   title: string;
   description: string;
-  image: string;
+  /** Screenshot path. Projects without one show `icon` on a gradient instead. */
+  image?: string;
+  /** Line icon shown in the drawn phone when there is no screenshot */
+  icon?: IconName;
+  /** Two colours for the project's gradient panel */
+  accent?: [string, string];
+  /** Production work, shown as a full card; other projects show in "More projects" */
+  featured?: boolean;
   technologies: string[];
   liveUrl?: string;
   githubUrl?: string;
@@ -14,8 +23,8 @@ export interface Project {
 
 export interface Skill {
   name: string;
-  level: number;
   category:
+    | "iOS"
     | "frontend"
     | "backend"
     | "AI and Machine Learning"
@@ -39,6 +48,9 @@ export interface Experience {
   company: string;
   period: string;
   description: string[];
+  technologies?: string[];
+  /** Leadership roles show as a compact list beside the job timeline */
+  kind?: "job" | "leadership";
 }
 
 export interface Education {
@@ -47,4 +59,11 @@ export interface Education {
   institution: string;
   period: string;
   description?: string;
+}
+
+export interface Certification {
+  id: number;
+  name: string;
+  issuer: string;
+  date: string;
 }

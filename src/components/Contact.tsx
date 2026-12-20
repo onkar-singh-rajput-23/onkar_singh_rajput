@@ -1,4 +1,6 @@
 import { useState } from "react";
+import Icon from "./Icon";
+import SectionHeader from "./SectionHeader";
 import "./UI/Contact.css";
 
 interface FormData {
@@ -15,6 +17,8 @@ interface FormErrors {
   message?: string;
 }
 
+const CONTACT_EMAIL = "onkar.singh.rajput.10@gmail.com";
+
 const Contact = () => {
   const [formData, setFormData] = useState<FormData>({
     name: "",
@@ -24,10 +28,9 @@ const Contact = () => {
   });
 
   const [errors, setErrors] = useState<FormErrors>({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<
-    "idle" | "success" | "error"
-  >("idle");
+  const [submitStatus, setSubmitStatus] = useState<"idle" | "opened">(
+    "idle"
+  );
 
   const validateForm = (): boolean => {
     const newErrors: FormErrors = {};
@@ -66,47 +69,47 @@ const Contact = () => {
     }
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!validateForm()) return;
 
-    setIsSubmitting(true);
-    setSubmitStatus("idle");
-
-    // Simulate API call
-    try {
-      await new Promise((resolve) => setTimeout(resolve, 1500));
-      console.log("Form submitted:", formData);
-      setSubmitStatus("success");
-      setFormData({ name: "", email: "", subject: "", message: "" });
-    } catch (error) {
-      setSubmitStatus("error");
-    } finally {
-      setIsSubmitting(false);
-    }
+    // The site has no mail backend, so hand the message to the visitor's
+    // email app, ready to send. The form keeps its text in case none opens.
+    const body = `${formData.message}\n\n- ${formData.name} (${formData.email})`;
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+      formData.subject
+    )}&body=${encodeURIComponent(body)}`;
+    setSubmitStatus("opened");
   };
 
   return (
     <section id="contact" className="contact">
       <div className="container">
-        <h2 className="section-title">Get In Touch</h2>
-        <p className="section-subtitle">
-          Have a project in mind? Let's work together to bring your ideas to
-          life
-        </p>
+        <SectionHeader
+          index="04"
+          label="Contact"
+          title={
+            <>
+              Let's build <span className="gradient-text">something</span>
+            </>
+          }
+          subtitle="Open to iOS roles, collaborations and interesting problems. The quickest way to reach me is email."
+        />
 
         <div className="contact-content">
           <div className="contact-info">
             <h3>Let's Talk</h3>
             <p>
-              I'm always open to discussing new projects, internship
-              opportunities, or collaborative ventures. Feel free to reach out!
+              I'm always happy to talk about iOS roles, interesting projects or
+              collaborations. Feel free to reach out!
             </p>
 
             <div className="info-items">
               <div className="info-item">
-                <div className="info-icon">📧</div>
+                <div className="info-icon">
+                  <Icon name="mail" size={22} />
+                </div>
                 <div>
                   <h4>Email</h4>
                   <a href="mailto:onkar.singh.rajput.10@gmail.com">
@@ -116,7 +119,9 @@ const Contact = () => {
               </div>
 
               <div className="info-item">
-                <div className="info-icon">📱</div>
+                <div className="info-icon">
+                  <Icon name="phone" size={22} />
+                </div>
                 <div>
                   <h4>Phone</h4>
                   <a href="tel:+917266998538">+91 7266998538</a>
@@ -124,15 +129,19 @@ const Contact = () => {
               </div>
 
               <div className="info-item">
-                <div className="info-icon">📍</div>
+                <div className="info-icon">
+                  <Icon name="mapPin" size={22} />
+                </div>
                 <div>
                   <h4>Location</h4>
-                  <p>IIT Jodhpur, Rajasthan, India</p>
+                  <p>Gurugram, India</p>
                 </div>
               </div>
 
               <div className="info-item">
-                <div className="info-icon">⏰</div>
+                <div className="info-icon">
+                  <Icon name="clock" size={22} />
+                </div>
                 <div>
                   <h4>Response Time</h4>
                   <p>Within 24 hours</p>
@@ -159,7 +168,7 @@ const Contact = () => {
                   </svg>
                 </a>
                 <a
-                  href="https://www.linkedin.com/in/onkar-singh-rajput"
+                  href="https://www.linkedin.com/in/onkar-singh-rajput-b47135229/"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
@@ -232,7 +241,7 @@ const Contact = () => {
                 value={formData.subject}
                 onChange={handleChange}
                 className={errors.subject ? "error" : ""}
-                placeholder="Project Discussion"
+                placeholder="Role, project or collaboration"
               />
               {errors.subject && (
                 <span className="error-message">{errors.subject}</span>
@@ -248,30 +257,22 @@ const Contact = () => {
                 onChange={handleChange}
                 className={errors.message ? "error" : ""}
                 rows={6}
-                placeholder="Tell me about your project..."
+                placeholder="What would you like to talk about?"
               />
               {errors.message && (
                 <span className="error-message">{errors.message}</span>
               )}
             </div>
 
-            <button
-              type="submit"
-              className="btn btn-primary submit-btn"
-              disabled={isSubmitting}
-            >
-              {isSubmitting ? "Sending..." : "Send Message"}
+            <button type="submit" className="btn btn-primary submit-btn">
+              Send via Email
             </button>
 
-            {submitStatus === "success" && (
+            {submitStatus === "opened" && (
               <div className="status-message success">
-                ✓ Message sent successfully! I'll get back to you soon.
-              </div>
-            )}
-
-            {submitStatus === "error" && (
-              <div className="status-message error">
-                ✗ Something went wrong. Please try again.
+                ✓ Your email app should open with this message ready to send.
+                If nothing opens, email me at{" "}
+                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
               </div>
             )}
           </form>

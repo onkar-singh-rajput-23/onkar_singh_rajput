@@ -38,9 +38,9 @@ const NotFound = () => {
         <div className="not-found-links">
           <h3>Quick Links:</h3>
           <div className="quick-links">
-            <a href="/#hero">Home</a>
+            <a href="/">Home</a>
             <a href="/#about">About</a>
-            <a href="/#portfolio">Portfolio</a>
+            <a href="/#work">Work</a>
             <a href="/#contact">Contact</a>
           </div>
         </div>

@@ -3,7 +3,7 @@ User-agent: *
 Allow: /
 
 # Sitemap location
-Sitemap: https://yourportfolio.com/sitemap.xml
+Sitemap: https://onkar-singh-rajput-portfolio.vercel.app/sitemap.xml
 
 # Crawl-delay (optional)
 Crawl-delay: 10

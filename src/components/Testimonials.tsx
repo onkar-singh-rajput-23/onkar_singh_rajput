@@ -40,7 +40,7 @@ const Testimonials = () => {
           <h3>Trusted By</h3>
           <div className="logos-grid">
             <div className="logo-item">KbCloudtech</div>
-            <div className="logo-item">Ixigo</div>
+            <div className="logo-item">ixigo</div>
           </div>
         </div>
       </div>

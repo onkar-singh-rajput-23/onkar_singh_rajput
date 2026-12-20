@@ -1,11 +1,9 @@
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
-import About from "./components/About";
 import Portfolio from "./components/Portfolio";
+import Experience from "./components/Experience";
 import Skills from "./components/Skills";
-import Resume from "./components/Resume";
-import Testimonials from "./components/Testimonials";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import ChatBot from "./components/ChatBot";
@@ -18,11 +16,9 @@ function App() {
         <Header />
         <main id="main-content">
           <Hero />
-          <About />
           <Portfolio />
+          <Experience />
           <Skills />
-          <Resume />
-          <Testimonials />
           <Contact />
         </main>
         <Footer />

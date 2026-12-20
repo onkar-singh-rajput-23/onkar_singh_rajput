@@ -1,303 +1,410 @@
-.hero {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* ---------- Bento first screen ---------- */
+.bento-section {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
-  padding: 6rem 2rem 2rem;
+  padding: 6.5rem 2rem 3rem; /* clears the fixed header */
+  background: var(--bg-color);
 }
 
-.hero-background {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(
-    135deg,
-    var(--primary-color-light) 0%,
-    var(--bg-color) 100%
-  );
-  opacity: 0.1;
-  z-index: -1;
-}
-
-.hero-content {
-  max-width: 1200px;
-  width: 100%;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
-  align-items: center;
-}
-
-.hero-text {
-  animation: fadeInUp 1s ease-out;
-}
-
-.hero-title {
-  font-size: 3.5rem;
-  font-weight: 700;
-  margin-bottom: 1rem;
-  color: var(--text-color);
-  line-height: 1.2;
-}
-
-.highlight {
-  color: var(--primary-color);
-  position: relative;
-}
-
-.hero-subtitle {
-  font-size: 2rem;
-  font-weight: 500;
-  margin-bottom: 1.5rem;
-  color: var(--text-secondary);
-  min-height: 3rem;
-}
-
-.typing-text {
-  color: var(--primary-color);
-}
-
-.cursor {
-  animation: blink 1s infinite;
-  color: var(--primary-color);
-}
-
-@keyframes blink {
-  0%,
-  50% {
-    opacity: 1;
-  }
-  51%,
-  100% {
-    opacity: 0;
-  }
-}
-
-.hero-description {
-  font-size: 1.2rem;
-  line-height: 1.8;
-  color: var(--text-secondary);
-  margin-bottom: 2rem;
-  max-width: 600px;
-}
-
-.hero-cta {
-  display: flex;
-  gap: 1rem;
-  margin-bottom: 2rem;
-  flex-wrap: wrap;
-}
-
-.btn {
-  padding: 0.8rem 2rem;
-  font-size: 1rem;
-  font-weight: 600;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  border: none;
-  text-decoration: none;
-  display: inline-block;
-}
-
-.btn-primary {
-  background: var(--primary-color);
-  color: white;
-}
-
-.btn-primary:hover {
-  background: var(--primary-color-dark);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-}
-
-.btn-secondary {
-  background: transparent;
-  color: var(--primary-color);
-  border: 2px solid var(--primary-color);
-}
-
-.btn-secondary:hover {
-  background: var(--primary-color);
-  color: white;
-  transform: translateY(-2px);
-}
-
-.hero-social {
-  display: flex;
-  gap: 1.5rem;
-}
-
-.hero-social a {
-  color: var(--text-secondary);
-  transition: all 0.3s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.hero-social a:hover {
-  color: var(--primary-color);
-  transform: translateY(-3px);
-}
-
-.hero-image {
-  animation: fadeInRight 1s ease-out;
-}
-
-.image-wrapper {
-  position: relative;
-  width: 100%;
-  max-width: 500px;
-  margin: 0 auto;
-}
-
-.image-wrapper::before {
+/* Colour glows and a faint dot grid behind the tiles give the frosted
+   glass something to blur. Both stay behind everything and ignore the
+   pointer. */
+.bento-section::before,
+.bento-section::after {
   content: "";
   position: absolute;
-  top: -20px;
-  right: -20px;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.bento-section::before {
+  background:
+    radial-gradient(36% 46% at 14% 24%, var(--glow-1), transparent 70%),
+    radial-gradient(30% 42% at 86% 18%, var(--glow-2), transparent 70%),
+    radial-gradient(40% 40% at 60% 96%, var(--glow-3), transparent 70%);
+}
+
+.bento-section::after {
+  background-image: radial-gradient(var(--dot-color) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent);
+  mask-image: linear-gradient(to bottom, #000 40%, transparent);
+}
+
+.bento {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-areas:
+    "intro intro photo now"
+    "intro intro photo edu"
+    "apps testing retention stack";
+  gap: 1rem;
+}
+
+.tile {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    0 10px 30px -14px var(--shadow);
+  border-radius: 24px;
+  padding: 1.5rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: tile-in 0.6s ease-out both;
+}
+
+.tile:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    0 18px 36px -12px var(--shadow);
+}
+
+.tile p {
+  margin-bottom: 0;
+}
+
+.tile h3 {
+  font-size: 1.15rem;
+  margin: 0.4rem 0 0.3rem;
+}
+
+/* Tiles appear one after another on load */
+.tile:nth-child(2) { animation-delay: 0.05s; }
+.tile:nth-child(3) { animation-delay: 0.1s; }
+.tile:nth-child(4) { animation-delay: 0.15s; }
+.tile:nth-child(5) { animation-delay: 0.2s; }
+.tile:nth-child(6) { animation-delay: 0.25s; }
+.tile:nth-child(7) { animation-delay: 0.3s; }
+.tile:nth-child(8) { animation-delay: 0.35s; }
+
+/* Uses `translate`, not `transform`, so the finished animation does not
+   override the hover lift */
+@keyframes tile-in {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Intro */
+.tile-intro {
+  grid-area: intro;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.tile .intro-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 0.6rem;
+}
+
+.intro-title {
+  font-size: clamp(2.6rem, 5.2vw, 4.4rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  margin-bottom: 0.9rem;
+}
+
+.tile .intro-role {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text-color);
+  margin-bottom: 1.1rem;
+}
+
+.tile .intro-text {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  max-width: 34rem;
+  margin-bottom: 1.75rem;
+}
+
+.intro-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.intro-social {
+  display: flex;
+  gap: 1.1rem;
+}
+
+.intro-social a {
+  color: var(--text-secondary);
+  display: inline-flex;
+}
+
+.intro-social a:hover {
+  color: var(--primary-color);
+}
+
+/* Photo */
+.tile-photo {
+  grid-area: photo;
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  min-height: 360px;
+}
+
+.photo-caption {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #0f172a;
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  backdrop-filter: blur(12px) saturate(160%);
+}
+
+.tile-photo img {
   width: 100%;
   height: 100%;
-  border: 3px solid var(--primary-color);
-  border-radius: 20px;
-  z-index: -1;
-}
-
-.image-wrapper img {
-  width: 100%;
-  height: auto;
-  border-radius: 20px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  object-fit: cover;
+  object-position: 50% 42%;
   display: block;
 }
 
-.scroll-indicator {
-  position: absolute;
-  bottom: 2rem;
-  left: 50%;
-  transform: translateX(-50%);
-  cursor: pointer;
-  animation: bounce 2s infinite;
+/* Small info tiles */
+.tile-now { grid-area: now; }
+.tile-edu { grid-area: edu; }
+.tile-apps { grid-area: apps; }
+.tile-testing { grid-area: testing; }
+.tile-retention { grid-area: retention; }
+.tile-stack { grid-area: stack; }
+
+.tile-label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
 }
 
-.scroll-indicator span {
-  display: block;
-  width: 24px;
-  height: 40px;
-  border: 2px solid var(--primary-color);
-  border-radius: 50px;
-  position: relative;
-}
-
-.scroll-indicator span::before {
-  content: "";
-  position: absolute;
-  top: 8px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 6px;
-  height: 6px;
-  background: var(--primary-color);
+.status-dot {
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  animation: scroll 2s infinite;
+  background: #22c55e;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.18);
 }
 
-@keyframes bounce {
-  0%,
-  20%,
-  50%,
-  80%,
-  100% {
-    transform: translateX(-50%) translateY(0);
+.tile-meta {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+/* Stat tiles */
+.tile-stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  letter-spacing: -0.04em;
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1;
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Tinted stat tiles: warm for testing, cool for retention */
+.tile-testing {
+  background-image: linear-gradient(
+    160deg,
+    rgba(251, 191, 36, 0.24),
+    rgba(236, 72, 153, 0.12) 70%
+  );
+}
+
+.tile-testing .stat-value {
+  background-image: var(--gradient-warm);
+}
+
+.tile-retention {
+  background-image: linear-gradient(
+    160deg,
+    rgba(14, 165, 233, 0.22),
+    rgba(99, 102, 241, 0.12) 70%
+  );
+}
+
+.tile-retention .stat-value {
+  background-image: var(--gradient-cool);
+}
+
+/* Dark "ink" tile in both themes, with a green status glow. Re-scoping the
+   colour variables keeps every child readable. */
+.tile-ink {
+  --text-color: #f8fafc;
+  --text-secondary: #a5afc4;
+  color: var(--text-color);
+  background:
+    radial-gradient(120% 120% at 100% 0%, rgba(34, 197, 94, 0.26), transparent 55%),
+    #0b1020;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .tile-ink {
+  background:
+    radial-gradient(120% 120% at 100% 0%, rgba(34, 197, 94, 0.22), transparent 55%),
+    #121a36;
+  border-color: rgba(34, 197, 94, 0.25);
+}
+
+.tile .stat-label {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-top: 0.35rem;
+}
+
+/* The headline stat gets a fixed indigo gradient so white text stays
+   readable in both themes */
+.tile-apps {
+  background:
+    radial-gradient(90% 90% at 100% 0%, rgba(244, 114, 182, 0.55), transparent 60%),
+    linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  border-color: transparent;
+  box-shadow: 0 20px 40px -18px rgba(124, 58, 237, 0.7);
+}
+
+.tile-apps .stat-value {
+  background: none;
+  color: #fff;
+}
+
+.tile-apps .stat-label {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Stack */
+.stack-chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+}
+
+.stack-chips li {
+  background: var(--primary-color-light);
+  color: var(--primary-color);
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile {
+    animation: none;
+    transition: none;
   }
-  40% {
-    transform: translateX(-50%) translateY(-10px);
-  }
-  60% {
-    transform: translateX(-50%) translateY(-5px);
+
+  .tile:hover {
+    transform: none;
   }
 }
 
-@keyframes scroll {
-  0% {
-    opacity: 1;
-    top: 8px;
-  }
-  100% {
-    opacity: 0;
-    top: 24px;
-  }
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+/* Tablet: two columns */
+@media (max-width: 900px) {
+  .bento {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-areas:
+      "intro intro"
+      "photo now"
+      "photo edu"
+      "apps testing"
+      "retention stack";
   }
 }
 
-@keyframes fadeInRight {
-  from {
-    opacity: 0;
-    transform: translateX(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@media (max-width: 968px) {
-  .hero-content {
-    grid-template-columns: 1fr;
-    gap: 2rem;
+/* Phone: intro first, proof next, photo last */
+@media (max-width: 640px) {
+  .bento-section {
+    padding: 5.5rem 1rem 2rem;
   }
 
-  .hero-title {
-    font-size: 2.5rem;
+  .bento {
+    gap: 0.75rem;
+    grid-template-areas:
+      "intro intro"
+      "now now"
+      "apps testing"
+      "retention edu"
+      "stack stack"
+      "photo photo";
   }
 
-  .hero-subtitle {
-    font-size: 1.5rem;
+  .tile {
+    padding: 1.1rem;
+    border-radius: 20px;
   }
 
-  .hero-image {
-    order: -1;
+  .tile-intro {
+    padding: 1.5rem;
   }
 
-  .image-wrapper {
-    max-width: 350px;
-  }
-}
-
-@media (max-width: 568px) {
-  .hero-title {
-    font-size: 2rem;
+  .intro-cta .btn {
+    flex: 1;
+    padding: 0.75rem 1rem;
   }
 
-  .hero-subtitle {
-    font-size: 1.3rem;
+  .tile-photo {
+    padding: 0;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
   }
 
-  .hero-description {
-    font-size: 1rem;
+  .tile-photo img {
+    object-position: 50% 38%;
   }
 
-  .hero-cta {
-    flex-direction: column;
+  .stat-value {
+    font-size: 2.1rem;
   }
 
-  .btn {
-    width: 100%;
-    text-align: center;
+  .tile .stat-label {
+    font-size: 0.82rem;
   }
 }

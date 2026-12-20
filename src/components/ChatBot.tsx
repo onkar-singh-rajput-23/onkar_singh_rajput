@@ -8,12 +8,20 @@ interface Message {
   timestamp: Date;
 }
 
+// Match terms at the start of a word, so "hi" no longer matches "which" or
+// "this", while "project" still matches "projects".
+const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const matches = (text: string, ...terms: string[]) =>
+  terms.some((t) => new RegExp(`\\b${escapeRegExp(t)}`, "i").test(text));
+const matchesWord = (text: string, ...terms: string[]) =>
+  terms.some((t) => new RegExp(`\\b${escapeRegExp(t)}\\b`, "i").test(text));
+
 const ChatBot = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
     {
       id: 1,
-      text: "Hi! 👋 I'm Onkar's portfolio assistant. Ask me about his iOS work at Ixigo (SwiftUI Rewards SDK), web projects (MERN/Django), Agentic AI systems (LangChain/Autogen), or education at IIT Jodhpur!",
+      text: "Hi! 👋 I'm Onkar's portfolio assistant. Ask me about his iOS work at ixigo (the Hotels SDK and Rewards SDK), his projects, skills, or education at IIT Jodhpur!",
       sender: "bot",
       timestamp: new Date(),
     },
@@ -71,156 +79,159 @@ const ChatBot = () => {
   };
 
   const generateResponse = (userInput: string): string => {
-    // Simple keyword-based responses
+    // Topic answers come first; a plain greeting is handled at the end
     if (
-      userInput.includes("hello") ||
-      userInput.includes("hi") ||
-      userInput.includes("hey")
+      matches(userInput, "name") ||
+      matches(userInput, "who are you") ||
+      matches(userInput, "who is")
     ) {
-      return "Hello! I'm here to help you learn about Onkar Singh Rajput - a Full Stack & AI Developer from IIT Jodhpur. He builds iOS apps, web platforms, and AI systems!";
+      return "This is Onkar Singh Rajput's portfolio! He's a Software Development Engineer 1 (iOS) at ixigo and a BTech graduate from IIT Jodhpur (2021-2025). He built ixigo's native Hotels booking funnel and shipped it as an SDK used across ixigo's apps.";
     }
     if (
-      userInput.includes("name") ||
-      userInput.includes("who are you") ||
-      userInput.includes("who is")
+      matches(userInput, "skill") ||
+      matches(userInput, "technology") ||
+      matches(userInput, "tech stack")
     ) {
-      return "This is Onkar Singh Rajput's portfolio! He's a BTech graduate from IIT Jodhpur (2021-2025) with expertise in iOS Development (SwiftUI), Web Development (React/Next.js), and Agentic AI (LangChain/LangGraph).";
+      return "Onkar's skills: iOS (SwiftUI, UIKit, MVVM, Combine, Swift Concurrency, Lottie, Swift Package Manager, XCTest/XCUITest), languages (Swift, C, C++, Python, JavaScript, TypeScript, HTML, CSS), web & other (React, Next.js, Django, Firestore, PostgreSQL, pandas, NumPy, scikit-learn, OpenCV), and tools (Git, GitLab, Docker, Xcode).";
     }
     if (
-      userInput.includes("skill") ||
-      userInput.includes("technology") ||
-      userInput.includes("tech stack")
-    ) {
-      return "Onkar has diverse skills across 4 categories: iOS (SwiftUI, UIKit, Swift), Web (React.js, Next.js, Django, TypeScript), AI & ML (LangChain, LangGraph, Autogen, Pandas, NumPy, scikit-learn, OpenCV, Deep Learning), and Tools (Git, Docker, VSCode). Plus Python, C++, SQL, and soft skills!";
-    }
-    if (
-      userInput.includes("agentic") ||
-      userInput.includes("agent") ||
-      userInput.includes("multi-agent")
+      matches(userInput, "agentic") ||
+      matches(userInput, "agent") ||
+      matches(userInput, "multi-agent")
     ) {
       return "Onkar is an expert in Agentic AI! He's built autonomous multi-agent systems using LangChain, LangGraph, and Autogen, including a self-replicating AI system with 20+ parallel agents and sophisticated coordination patterns.";
     }
-    if (userInput.includes("langchain") || userInput.includes("langgraph")) {
+    if (matches(userInput, "langchain") || matches(userInput, "langgraph")) {
       return "Onkar extensively uses LangChain and LangGraph to build sophisticated agentic systems. His Sidekick project uses these frameworks to create autonomous agents with memory persistence and web automation!";
     }
-    if (userInput.includes("project")) {
-      return "Onkar has built 6 amazing projects: AI Projects - 1) Sidekick (Multi-Agent Assistant), 2) AI Trading Floor, 3) Distributed Agent Network (20+ agents); iOS - 4) Weather App (SwiftUI); Web - 5) E-Commerce (MERN), 6) Online Voting System (React+Django). Check Portfolio!";
-    }
     if (
-      userInput.includes("ios") ||
-      userInput.includes("swift") ||
-      userInput.includes("swiftui") ||
-      userInput.includes("weather")
+      matches(userInput, "hotel") ||
+      matches(userInput, "sdk") ||
+      matches(userInput, "reward")
     ) {
-      return "Onkar built a Weather App (May 2025 at Ixigo) using SwiftUI with location updates, weather predictions, and smooth navigation. He's currently at Ixigo working on comprehensive Rewards SDK, UI Automation, and Onboarding System with SwiftUI & UIKit!";
+      return "Onkar built ixigo's native Hotels booking funnel in SwiftUI (Home, Search Results with a map view, Hotel Detail, Room Selection, Booking Review and Confirmation) and shipped it as a multi-host SDK that's live in the Flights, Trains, ConfirmTkt and AbhiBus apps. As an intern he built the ixigo Rewards SDK from scratch as a reusable module.";
+    }
+    if (matches(userInput, "project")) {
+      return "Onkar's work at ixigo: 1) the Hotels SDK (native booking funnel, live in 4 apps), 2) the Rewards SDK, 3) Flights UI automation & Spotlight onboarding. Personal projects: 4) Weather App (SwiftUI), 5) Online Voting System (React + Django), plus AI projects (Sidekick, AI Trading Floor, Distributed Agent Network) and an e-commerce site. Check the Work section!";
     }
     if (
-      userInput.includes("ecommerce") ||
-      userInput.includes("e-commerce") ||
-      userInput.includes("mern")
+      matches(userInput, "ios") ||
+      matches(userInput, "swift") ||
+      matches(userInput, "swiftui") ||
+      matches(userInput, "weather")
+    ) {
+      return "iOS is Onkar's main focus! At ixigo he builds the Hotels SDK with SwiftUI, UIKit, Swift Concurrency and MVVM, and earlier built the Rewards SDK and Flights UI automation with XCUITest. He also built a SwiftUI Weather App with real-time, location-based forecasts.";
+    }
+    if (
+      matches(userInput, "ecommerce") ||
+      matches(userInput, "e-commerce") ||
+      matches(userInput, "mern")
     ) {
       return "The E-Commerce Website is a full-stack MERN application with JWT/OAuth authentication, role-based access control, search filters, and personalized recommendations built with React, Node.js, Express, MongoDB, Tailwind CSS & Material-UI!";
     }
-    if (userInput.includes("voting")) {
+    if (matches(userInput, "voting")) {
       return "The Online Voting System helps people vote from outside their hometown. Features OTP-based authentication, officer dashboard for real-time tracking, and voter dashboard. Built with React, Django, TypeScript, PostgreSQL, Material-UI & Tailwind CSS!";
     }
-    if (userInput.includes("sidekick")) {
+    if (matches(userInput, "sidekick")) {
       return "Sidekick is Onkar's multi-agent personal assistant built with LangGraph and LangChain. It features Worker and Evaluator agents, can browse the web with Playwright, execute Python scripts, and has memory persistence with SQLite!";
     }
-    if (userInput.includes("trading") || userInput.includes("trading floor")) {
+    if (matches(userInput, "trading") || matches(userInput, "trading floor")) {
       return "The AI Trading Floor is a multi-model stock trading simulation developed under RAID Society at IIT Jodhpur. It uses MCP (Model Context Protocol) architecture with a Gradio dashboard for real-time portfolio tracking and performance analytics!";
     }
     if (
-      userInput.includes("distributed") ||
-      userInput.includes("self-replicating")
+      matches(userInput, "distributed") ||
+      matches(userInput, "self-replicating")
     ) {
       return "The Distributed Agent Network is groundbreaking! It's a self-replicating AI system where agents autonomously generate other agents with unique personalities. Uses gRPC for communication, supports 20+ parallel agents with emergent behavior, and features meta-programming where AI writes code to spawn new agents!";
     }
     if (
-      userInput.includes("experience") ||
-      userInput.includes("work") ||
-      userInput.includes("intern")
+      matches(userInput, "experience") ||
+      matches(userInput, "work") ||
+      matches(userInput, "intern")
     ) {
-      return "Onkar completed two internships: 1) Ixigo (June 2025 - Present, On-site, Gurugram) - Developed comprehensive Rewards SDK for Flights, Trains, Bus & Hotel platforms with SwiftUI & UIKit, plus UI Automation and reusable Onboarding System. 2) KbCloudtech (May-July 2024, Remote) - Developed Mandir Management System with React, Next.js, Firestore.";
+      return "Onkar's experience: 1) Software Development Engineer 1 (iOS) at ixigo, Gurugram (Jan 2026 - Present) - built the native Hotels booking funnel and Hotels SDK. 2) Software Development Intern (iOS) at ixigo (Jun 2025 - Jan 2026) - built the Rewards SDK, Flights UI automation (+30% testing efficiency) and Spotlight onboarding (+15% new-user retention). 3) Software Development Intern at KbCloudtech (May - Jul 2024, Remote) - built a Mandir Management System with React, Next.js and Firestore.";
     }
-    if (userInput.includes("ixigo")) {
-      return "At Ixigo (June 2025 - Present, On-site in Gurugram), Onkar developed a comprehensive Rewards SDK for Flights, Trains, Bus & Hotel platforms using SwiftUI & UIKit. He also implemented UI Automation for the FTP feature and created a reusable Onboarding System for the Flights app!";
+    if (matches(userInput, "ixigo")) {
+      return "Onkar has been at ixigo in Gurugram since June 2025: as an iOS intern he built the Rewards SDK, Flights UI automation and Spotlight onboarding, and since January 2026 as SDE 1 (iOS) he has built the native Hotels booking funnel, shipped as an SDK live in the Flights, Trains, ConfirmTkt and AbhiBus apps.";
     }
     if (
-      userInput.includes("mandir") ||
-      userInput.includes("temple") ||
-      userInput.includes("kbcloudtech")
+      matches(userInput, "mandir") ||
+      matches(userInput, "temple") ||
+      matches(userInput, "kbcloudtech")
     ) {
-      return "At KbCloudtech (May-July 2024, Remote), Onkar developed a Mandir Management System for temple operations including event management, donation tracking, and volunteer coordination. He used React.js, Next.js, TypeScript, Firestore with authentication and role-based access control.";
+      return "At KbCloudtech (May-July 2024, Remote), Onkar developed a Mandir Management System for temple operations including event management, donation tracking, and volunteer coordination. Firestore real-time sync gave a 25% performance boost, and role-based access with optimized API calls improved scalability by 20%.";
     }
     if (
-      userInput.includes("education") ||
-      userInput.includes("college") ||
-      userInput.includes("iit") ||
-      userInput.includes("degree")
+      matches(userInput, "education") ||
+      matches(userInput, "college") ||
+      matches(userInput, "iit") ||
+      matches(userInput, "degree")
     ) {
-      return "Onkar completed his BTech in Bioscience and Bioengineering from IIT Jodhpur (2021-2025). His coursework includes AI, ML, Deep Learning, DSA, Probability, Statistics, Signals and Systems, and Bioimaging. His areas of interest are Agentic AI and Data Science!";
+      return "Onkar completed his BTech at IIT Jodhpur (2021-2025). His coursework includes DSA, AI, Machine Learning, Deep Learning, AI in Healthcare, Probability & Stochastic Processes, and Linear Algebra.";
     }
     if (
-      userInput.includes("contact") ||
-      userInput.includes("email") ||
-      userInput.includes("reach") ||
-      userInput.includes("phone")
+      matches(userInput, "contact") ||
+      matches(userInput, "email") ||
+      matches(userInput, "reach") ||
+      matches(userInput, "phone")
     ) {
       return "You can reach Onkar at: 📧 onkar.singh.rajput.10@gmail.com or 📱 +91 7266998538. Find him on GitHub and LinkedIn! Check the Contact section for all details.";
     }
     if (
-      userInput.includes("github") ||
-      userInput.includes("linkedin") ||
-      userInput.includes("social")
+      matches(userInput, "github") ||
+      matches(userInput, "linkedin") ||
+      matches(userInput, "social")
     ) {
-      return "Connect with Onkar on GitHub (github.com/onkar-singh-rajput-23) and LinkedIn (linkedin.com/in/onkar-singh-rajput)! Links are in the Contact section.";
+      return "Connect with Onkar on GitHub (github.com/onkar-singh-rajput-23) and LinkedIn (linkedin.com/in/onkar-singh-rajput-b47135229)! Links are in the Contact section.";
     }
-    if (userInput.includes("about") || userInput.includes("background")) {
-      return "Onkar Singh Rajput is a BTech graduate from IIT Jodhpur (2021-2025) with expertise across iOS Development (SwiftUI/UIKit), Web Development (React/Next.js/Django), and Agentic AI (LangChain/LangGraph). He's built 6 diverse projects and completed internships at Ixigo & KbCloudtech!";
+    if (matches(userInput, "about") || matches(userInput, "background")) {
+      return "Onkar Singh Rajput is an iOS engineer at ixigo with 1.5 years of experience building production SwiftUI and UIKit features. He built ixigo's native Hotels booking funnel and Rewards SDK, and graduated from IIT Jodhpur (2021-2025). He also builds web apps with React, Next.js and Django.";
     }
     if (
-      userInput.includes("leadership") ||
-      userInput.includes("secretary") ||
-      userInput.includes("kabaddi") ||
-      userInput.includes("position")
+      matches(userInput, "leadership") ||
+      matches(userInput, "secretary") ||
+      matches(userInput, "kabaddi") ||
+      matches(userInput, "position")
     ) {
       return "Onkar held multiple leadership positions: Secretary of Kabaddi Club (Sep 2022-Apr 2023), Intra Societal Secretary of Frame-X Film Society (Sep 2022-Apr 2023), and Assistant Head at Varchas Event (Winter 2022) at IIT Jodhpur!";
     }
     if (
-      userInput.includes("machine learning") ||
-      userInput.includes("ml") ||
-      userInput.includes("ai") ||
-      userInput.includes("data science")
+      matches(userInput, "machine learning") ||
+      matchesWord(userInput, "ml") ||
+      matchesWord(userInput, "ai") ||
+      matches(userInput, "data science")
     ) {
       return "Onkar specializes in Agentic AI and Data Science! He has coursework in AI, ML, Deep Learning, and works with Pandas, NumPy, scikit-learn, and OpenCV. His main focus is building autonomous multi-agent systems with LangChain, LangGraph, and Autogen.";
     }
-    if (userInput.includes("python") || userInput.includes("programming")) {
+    if (matches(userInput, "python") || matches(userInput, "programming")) {
       return "Onkar is highly proficient in Python (his primary language for AI/ML) along with C, C++, SQL, JavaScript, HTML, and CSS. He uses Python extensively for building agentic systems, data science, and automation!";
     }
     if (
-      userInput.includes("react") ||
-      userInput.includes("web") ||
-      userInput.includes("frontend")
+      matches(userInput, "react") ||
+      matches(userInput, "web") ||
+      matches(userInput, "frontend")
     ) {
-      return "Onkar has strong frontend skills in React.js, Next.js, and TypeScript! He's worked at both Ixigo and KbCloudtech on React-based applications with Material-UI and Tailwind CSS.";
+      return "Alongside iOS, Onkar builds web apps with React, Next.js and TypeScript. At KbCloudtech he built a Mandir Management System with React, Next.js, Firestore, MUI and Tailwind CSS, and his Online Voting System uses React with Django.";
     }
     if (
-      userInput.includes("testimonial") ||
-      userInput.includes("recommendation")
+      matches(userInput, "testimonial") ||
+      matches(userInput, "recommendation")
     ) {
-      return "Colleagues praise Onkar's work! His contributions to the Actual Hotels System at Ixigo improved stability and UX, while his Mandir Management System at KbCloudtech showcased his ability to handle complex requirements!";
+      return "You can find recommendations for Onkar on his LinkedIn profile (linkedin.com/in/onkar-singh-rajput-b47135229). His work at ixigo includes the Hotels SDK, the Rewards SDK and the Flights UI automation suite.";
     }
     if (
-      userInput.includes("certificate") ||
-      userInput.includes("certification")
+      matches(userInput, "certificate") ||
+      matches(userInput, "certification")
     ) {
       return "Onkar has 3 certifications: 1) Agentic AI from Udemy (July 25, 2023) - covering autonomous agents & multi-agent architectures, 2) Responsive Web Design from freeCodeCamp (2023) - HTML, CSS, responsive design, flexbox, grid & accessibility, 3) International Conference in Brain Science participation (Jan 23-26, 2023).";
     }
-    if (userInput.includes("raid") || userInput.includes("society")) {
+    if (matches(userInput, "raid") || matches(userInput, "society")) {
       return "Onkar works with RAID Society at IIT Jodhpur where he developed the AI Trading Floor project - a multi-model stock trading simulation using MCP architecture with real-time portfolio tracking!";
     }
-    return "That's a great question! Ask me about Onkar's projects (iOS Weather App, E-commerce, Voting System, Sidekick AI, Trading Floor, Agent Network), experience (Ixigo iOS & Web, KbCloudtech), skills (SwiftUI, React, LangChain), or IIT Jodhpur education!";
+    if (matchesWord(userInput, "hello", "hi", "hey")) {
+      return "Hello! I'm here to help you learn about Onkar Singh Rajput - an iOS engineer at ixigo and IIT Jodhpur graduate. He builds production SwiftUI and UIKit features for a large-scale travel app!";
+    }
+    return "That's a great question! Ask me about Onkar's work at ixigo (the Hotels SDK, Rewards SDK and UI automation), his projects (Weather App, Voting System, AI projects), skills (SwiftUI, UIKit, React), or IIT Jodhpur education!";
   };
 
   return (

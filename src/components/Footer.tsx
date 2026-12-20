@@ -1,4 +1,5 @@
 import "./UI/Footer.css";
+import Icon from "./Icon";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -18,9 +19,9 @@ const Footer = () => {
           <div className="footer-section">
             <h3>About</h3>
             <p>
-              Full Stack & AI Developer from IIT Jodhpur. Building iOS apps, web
-              platforms, and autonomous AI systems with SwiftUI, React,
-              LangChain & cutting-edge technologies.
+              iOS engineer at ixigo building production SwiftUI and UIKit
+              features, including the Hotels SDK that runs in the Flights,
+              Trains, ConfirmTkt and AbhiBus apps. IIT Jodhpur, Class of 2025.
             </p>
             <div className="footer-social">
               <a
@@ -39,7 +40,7 @@ const Footer = () => {
                 </svg>
               </a>
               <a
-                href="https://www.linkedin.com/in/onkar-singh-rajput"
+                href="https://www.linkedin.com/in/onkar-singh-rajput-b47135229/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
@@ -73,24 +74,22 @@ const Footer = () => {
             <h3>Quick Links</h3>
             <ul>
               <li>
-                <button onClick={() => scrollToSection("hero")}>Home</button>
-              </li>
-              <li>
                 <button onClick={() => scrollToSection("about")}>About</button>
               </li>
               <li>
-                <button onClick={() => scrollToSection("portfolio")}>
-                  Portfolio
+                <button onClick={() => scrollToSection("work")}>Work</button>
+              </li>
+              <li>
+                <button onClick={() => scrollToSection("experience")}>
+                  Experience
                 </button>
               </li>
               <li>
-                <button onClick={() => scrollToSection("skills")}>
-                  Skills
-                </button>
+                <button onClick={() => scrollToSection("skills")}>Skills</button>
               </li>
               <li>
-                <button onClick={() => scrollToSection("resume")}>
-                  Resume
+                <button onClick={() => scrollToSection("contact")}>
+                  Contact
                 </button>
               </li>
             </ul>
@@ -99,10 +98,10 @@ const Footer = () => {
           <div className="footer-section">
             <h3>Expertise</h3>
             <ul>
-              <li>iOS Development (SwiftUI)</li>
+              <li>iOS Development (SwiftUI & UIKit)</li>
+              <li>Reusable SDKs & MVVM</li>
+              <li>UI Automation (XCUITest)</li>
               <li>Web Development (React)</li>
-              <li>Agentic AI Systems</li>
-              <li>Full Stack Development</li>
               <li>Data Science & ML</li>
             </ul>
           </div>
@@ -111,18 +110,18 @@ const Footer = () => {
             <h3>Contact Info</h3>
             <ul className="contact-info">
               <li>
-                <span>📧</span>
+                <Icon name="mail" size={16} className="footer-icon" />
                 <a href="mailto:onkar.singh.rajput.10@gmail.com">
                   onkar.singh.rajput.10@gmail.com
                 </a>
               </li>
               <li>
-                <span>📱</span>
+                <Icon name="phone" size={16} className="footer-icon" />
                 <a href="tel:+917266998538">+91 7266998538</a>
               </li>
               <li>
-                <span>📍</span>
-                <span>IIT Jodhpur, India</span>
+                <Icon name="mapPin" size={16} className="footer-icon" />
+                <span>Gurugram, India</span>
               </li>
             </ul>
           </div>
@@ -130,10 +129,6 @@ const Footer = () => {
 
         <div className="footer-bottom">
           <p>&copy; {currentYear} Onkar Singh Rajput. All rights reserved.</p>
-          <div className="footer-links">
-            <a href="/privacy">Privacy Policy</a>
-            <a href="/terms">Terms of Service</a>
-          </div>
         </div>
       </div>
 
